@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday CSS Only</title>
+
+<style>
+  body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background:#ffe6fb;
+  }
+
+  /* hidden toggle button */
+  #toggle{
+    display:none;
+  }
+
+  .box{
+    width:300px;
+    height:300px;
+    border-radius:20px;
+    background:#ff9fde;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    cursor:pointer;
+    transition:.4s;
+    font-size:20px;
+    color:white;
+    font-weight:600;
+    box-shadow:0 0 15px #ff55d3;
+  }
+
+  /* Normal text */
+  .box .normal{
+    display:block;
+  }
+
+  /* Special birthday text hidden first */
+  .box .birthday{
+    display:none;
+  }
+
+  /* Background animation after click */
+  @keyframes rotateBG{
+    0%   {background:linear-gradient(45deg,#ff2ac8,#ffb86c,#ffc857);}
+    25%  {background:linear-gradient(90deg,#ff0080,#ffcd38,#ff6ec7);}
+    50%  {background:linear-gradient(180deg,#ff4d6d,#ff9a76,#ffe066);}
+    75%  {background:linear-gradient(270deg,#c471ed,#f64f59,#ffeb3b);}
+    100% {background:linear-gradient(360deg,#ff2ac8,#ffb86c,#ffc857);}
+  }
+
+  /* cool glowing text */
+  .cool-text{
+    animation:glow 1.5s ease-in-out infinite;
+    font-size:22px;
+    font-weight:700;
+    text-shadow:0 0 12px #fff, 0 0 30px #ff0095;
+  }
+  @keyframes glow{
+    0% {opacity:.5; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.08);}
+    100%{opacity:.5; transform:scale(1);}
+  }
+
+  /* When checkbox checked = birthday mode */
+  #toggle:checked + .box{
+    animation:rotateBG 4s linear infinite;
+    transform:scale(1.08);
+    box-shadow:0 0 25px #ff0077;
+  }
+
+  #toggle:checked + .box .normal{
+    display:none;
+  }
+
+  #toggle:checked + .box .birthday{
+    display:block;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Invisible click switch -->
+<input type="checkbox" id="toggle">
+
+<!-- Clickable Div -->
+<label for="toggle" class="box">
+  <span class="normal">Click to Celebrate 🎉</span>
+  <span class="birthday cool-text">🎂 Happy Birthday <br> 💖 Haseeb Ayaz 💖</span>
+</label>
+
+</body>
+</html>
